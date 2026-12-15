@@ -3,10 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DATA-TO-DECISION AI | VNM-GT-DA-07 — Nền tảng Phân tích 5 Bước &amp; AI Agent</title>
+  <title>VNM-GT-DA-07 | Cổng Trưng Bày Dự Án DA301 — Vinamilk Kênh GT (GitHub Pages)</title>
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
-  <script src="https://cdn.plot.ly/plotly-2.32.0.min.js"></script>
   <style>
     :root {
       --pal-blush: #ECD8F2;
@@ -15,14 +14,7 @@
       --pal-lavender: #BEB6F2;
       --pal-blue: #079DD9;
       --pal-sky: #99D9F2;
-      --vnm-blue: #004C97;
-      --vnm-red: #D9534F;
-      --vnm-amber: #F0AD4E;
       --ok-green: #16803C;
-      --ok-bg: #ECFDF3;
-      --ok-border: #86EFAC;
-      --err-bg: #FEF2F2;
-      --err-border: #FCA5A5;
       --bg: #F7F4FB;
       --card: #FFFFFF;
       --text: #1F2437;
@@ -35,17 +27,15 @@
       font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
-    /* ================= MÀN HÌNH 0: LANDING COVER SCREEN ================= */
+    /* ================= COVER SCREEN ================= */
     #cover-screen {
       min-height: 100vh;
       background: linear-gradient(135deg, #FBF6FE 0%, var(--pal-blush) 38%, #E5E8FA 74%, #D9F2FC 100%);
       display: flex;
       flex-direction: column;
-      position: relative;
-      overflow-x: hidden;
     }
     .cover-nav {
       display: flex;
@@ -55,33 +45,33 @@
       max-width: 1320px;
       width: 100%;
       margin: 0 auto;
+      gap: 12px;
+      flex-wrap: wrap;
     }
-    .brand-logo {
+    .brand {
       display: inline-flex;
       align-items: center;
       gap: 10px;
       font-weight: 900;
       font-size: 16px;
-      letter-spacing: 0.5px;
       color: var(--pal-purple-dark);
     }
-    .brand-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
+    .brand-badge {
+      width: 34px; height: 34px; border-radius: 10px;
       background: linear-gradient(135deg, var(--pal-purple), var(--pal-blue));
-      color: #fff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 15px;
-      font-weight: 900;
-      box-shadow: 0 6px 16px rgba(143, 96, 191, 0.35);
+      color: #fff; display: inline-flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 900;
+    }
+    .pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(255,255,255,0.9); border: 1px solid var(--border);
+      font-size: 12px; font-weight: 700; color: var(--pal-purple-dark);
     }
     .cover-main {
       flex: 1;
       display: grid;
-      grid-template-columns: 1.02fr 1.15fr;
+      grid-template-columns: 1fr 1.15fr;
       gap: 44px;
       align-items: center;
       max-width: 1320px;
@@ -89,1104 +79,410 @@
       margin: 0 auto;
       padding: 18px 36px 46px;
     }
-    .cover-visual {
-      position: relative;
-    }
-    .cover-visual-frame {
-      background: rgba(255, 255, 255, 0.72);
-      border: 2px solid rgba(255, 255, 255, 0.9);
-      border-radius: 28px;
+    .cover-frame {
+      background: rgba(255,255,255,0.75);
+      border: 2px solid #fff;
+      border-radius: 26px;
       padding: 16px;
-      box-shadow: 0 26px 64px rgba(99, 59, 148, 0.18);
-      backdrop-filter: blur(10px);
+      box-shadow: 0 24px 60px rgba(99,59,148,0.18);
     }
-    .cover-visual-frame img {
-      width: 100%;
-      max-height: 460px;
-      object-fit: cover;
-      border-radius: 20px;
-      display: block;
-    }
-    .cover-visual-caption {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 6px 2px;
-      font-size: 12px;
-      color: var(--pal-purple-dark);
-      font-weight: 700;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .cover-subtag {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid var(--pal-lavender);
-      color: var(--pal-purple-dark);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 700;
-      margin-bottom: 14px;
+    .cover-frame img {
+      width: 100%; max-height: 450px; object-fit: cover; border-radius: 18px; display: block;
     }
     .cover-title {
-      margin: 0 0 14px;
-      font-size: clamp(30px, 3.8vw, 48px);
-      line-height: 1.14;
+      margin: 10px 0 14px;
+      font-size: clamp(28px, 3.6vw, 46px);
+      line-height: 1.15;
       font-weight: 900;
-      background: linear-gradient(125deg, var(--pal-purple-dark) 0%, var(--pal-purple) 50%, var(--pal-blue) 100%);
+      background: linear-gradient(125deg, var(--pal-purple-dark), var(--pal-purple) 52%, var(--pal-blue));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .cover-desc {
-      margin: 0 0 22px;
-      font-size: 15.5px;
-      color: #3E455C;
-      max-width: 600px;
+    .kpi-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 20px 0 24px;
     }
-    .cover-features {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-bottom: 26px;
+    .kpi-mini {
+      background: rgba(255,255,255,0.86); border: 1px solid var(--pal-lavender);
+      border-radius: 14px; padding: 11px 12px;
     }
-    .cover-feat {
-      background: rgba(255, 255, 255, 0.82);
-      border: 1px solid rgba(190, 182, 242, 0.9);
-      border-radius: 14px;
-      padding: 12px 13px;
-      box-shadow: 0 6px 18px rgba(99, 59, 148, 0.06);
-    }
-    .cover-feat strong {
-      display: block;
-      font-size: 13px;
-      color: var(--pal-purple-dark);
-      margin-bottom: 3px;
-    }
-    .cover-feat span {
-      font-size: 11.8px;
-      color: var(--muted);
-    }
-    .cover-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-    }
-    .btn-cover-primary {
-      background: linear-gradient(135deg, var(--pal-purple), var(--pal-blue));
-      color: #fff;
-      border: none;
-      padding: 14px 28px;
-      border-radius: 14px;
-      font-size: 15px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 12px 26px rgba(143, 96, 191, 0.34);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-    .btn-cover-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 32px rgba(7, 157, 217, 0.36); }
-    .btn-cover-secondary {
-      background: rgba(255, 255, 255, 0.9);
-      color: var(--pal-purple-dark);
-      border: 1.5px solid var(--pal-purple);
-      padding: 13px 22px;
-      border-radius: 14px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .btn-cover-secondary:hover { background: #fff; transform: translateY(-1px); }
-
-    /* ================= STATUS PILL & COMMON BUTTONS ================= */
-    .api-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid var(--border);
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text);
-    }
-    .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
-    .dot-ok { background: #16A34A; box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.22); }
-    .dot-warn { background: var(--vnm-amber); }
-    .dot-err { background: var(--vnm-red); }
-
-    .btn {
-      padding: 8px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      font-weight: 700;
-      font-size: 12.8px;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      text-decoration: none;
-    }
-    .btn:hover:not(:disabled) { border-color: var(--pal-purple); color: var(--pal-purple-dark); }
-    .btn:disabled { opacity: 0.48; cursor: not-allowed; }
+    .kpi-mini strong { display: block; font-size: 17px; color: var(--pal-purple-dark); }
+    .kpi-mini span { font-size: 11.5px; color: var(--muted); }
     .btn-primary {
       background: linear-gradient(135deg, var(--pal-purple), var(--pal-blue));
-      color: #fff;
-      border: none;
+      color: #fff; border: none; padding: 13px 24px; border-radius: 13px;
+      font-size: 14.5px; font-weight: 800; cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 8px;
+      box-shadow: 0 10px 24px rgba(143,96,191,0.32);
     }
-    .btn-primary:hover:not(:disabled) { color: #fff; filter: brightness(1.06); }
-    .btn-soft {
-      background: #F4ECFB;
-      border-color: var(--pal-lavender);
-      color: var(--pal-purple-dark);
+    .btn-secondary {
+      background: rgba(255,255,255,0.92); color: var(--pal-purple-dark);
+      border: 1.5px solid var(--pal-purple); padding: 12px 20px; border-radius: 13px;
+      font-size: 13.8px; font-weight: 700; cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 7px;
     }
-    .btn-success {
-      background: var(--ok-green);
-      color: #fff;
-      border: none;
+    .btn-sm {
+      padding: 7px 12px; border-radius: 9px; border: 1px solid var(--border);
+      background: #fff; color: var(--text); font-weight: 700; font-size: 12.5px;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
     }
-    .btn-success:hover:not(:disabled) { color: #fff; filter: brightness(1.08); }
+    .btn-sm:hover { border-color: var(--pal-purple); color: var(--pal-purple-dark); }
 
-    /* ================= WORKSPACE TOPBAR & STEPPER ================= */
-    #workspace-app { display: none; min-height: 100vh; }
+    /* ================= PORTAL WORKSPACE ================= */
+    #portal-app { display: none; min-height: 100vh; }
     .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 60;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      padding: 10px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border); padding: 10px 22px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
     }
-    .topbar-left, .topbar-right { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-    .case-select {
-      padding: 7px 11px;
-      border-radius: 10px;
-      border: 1.5px solid var(--pal-lavender);
-      background: #FAF6FE;
-      color: var(--pal-purple-dark);
-      font-weight: 700;
-      font-size: 12.5px;
-      max-width: 340px;
+    .tabs {
+      display: flex; flex-wrap: wrap; gap: 8px; max-width: 1360px; margin: 0 auto;
+      padding: 12px 20px 0;
     }
-    .mode-switch {
-      display: inline-flex;
-      background: #F2ECF9;
-      border: 1px solid var(--pal-lavender);
-      border-radius: 999px;
-      padding: 3px;
+    .tab-btn {
+      padding: 9px 15px; border-radius: 11px; border: 1.5px solid var(--border);
+      background: #fff; color: var(--muted); font-weight: 800; font-size: 13px; cursor: pointer;
     }
-    .mode-btn {
-      border: none;
-      background: transparent;
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 11.8px;
-      font-weight: 700;
-      color: var(--muted);
-      cursor: pointer;
-    }
-    .mode-btn.active {
+    .tab-btn.active {
       background: linear-gradient(135deg, var(--pal-purple), var(--pal-blue));
-      color: #fff;
+      color: #fff; border-color: transparent;
     }
-
-    .stepper-wrap {
-      background: #fff;
-      border-bottom: 1px solid var(--border);
-      padding: 12px 20px;
-    }
-    .stepper {
-      max-width: 1360px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 10px;
-    }
-    .step-pill {
-      position: relative;
-      border: 1.5px solid var(--border);
-      border-radius: 13px;
-      padding: 10px 12px;
-      background: #FAF8FD;
-      cursor: pointer;
-      transition: all 0.16s ease;
-      text-align: left;
-    }
-    .step-pill.active {
-      border-color: var(--pal-purple);
-      background: linear-gradient(135deg, #F8EFFD, #EFF9FE);
-      box-shadow: 0 6px 16px rgba(143, 96, 191, 0.14);
-    }
-    .step-pill.approved { border-color: var(--ok-green); background: var(--ok-bg); }
-    .step-pill.locked { opacity: 0.56; cursor: not-allowed; }
-    .step-pill-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3px; }
-    .step-num { font-size: 11px; font-weight: 800; color: var(--pal-purple-dark); text-transform: uppercase; }
-    .step-status { font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; }
-    .st-ok { background: #DCFCE7; color: #166534; }
-    .st-cur { background: #E0F2FE; color: #0369A1; }
-    .st-lock { background: #F1F5F9; color: #64748B; }
-    .step-title { font-size: 12.6px; font-weight: 800; color: var(--text); }
-
-    .container { max-width: 1360px; margin: 0 auto; padding: 20px 20px 76px; }
-    .step-pane { display: none; animation: fadeIn 0.2s ease; }
-    .step-pane.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
-
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .section-head h2 { margin: 0; font-size: 20px; color: var(--pal-purple-dark); }
-
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-    .grid-2-asym { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-
+    .container { max-width: 1360px; margin: 0 auto; padding: 18px 20px 64px; }
+    .pane { display: none; }
+    .pane.active { display: block; }
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px 18px;
-      box-shadow: 0 4px 14px rgba(99, 59, 148, 0.05);
-      margin-bottom: 14px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 18px 20px; margin-bottom: 16px;
+      box-shadow: 0 4px 14px rgba(99,59,148,0.05);
     }
-    .card h3 { margin: 0 0 10px; font-size: 15.5px; color: var(--pal-purple-dark); }
-    .kpi-label { font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
-    .kpi-val { font-size: 24px; font-weight: 900; color: var(--vnm-blue); margin: 4px 0 2px; }
-    .kpi-sub { font-size: 12px; color: var(--muted); }
-
-    /* ================= UPLOAD & RULES CARD ================= */
-    .upload-zone {
-      border: 2px dashed var(--pal-purple);
-      border-radius: 14px;
-      padding: 22px 16px;
-      text-align: center;
-      background: linear-gradient(135deg, #FCF8FF, #F2FAFE);
-      cursor: pointer;
-      transition: all 0.16s ease;
-    }
-    .upload-zone.dragover { background: #EFE3FB; border-color: var(--pal-blue); transform: scale(1.01); }
-    .rules-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
-    .rules-list li {
-      background: #FAF7FE;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 12.6px;
-    }
-    .rules-list strong { color: var(--pal-purple-dark); }
-
-    /* ================= STATUS BANNERS (GREEN / RED / AMBER) ================= */
-    .status-banner {
-      border-radius: 14px;
-      padding: 14px 18px;
-      margin: 14px 0;
-      display: flex;
-      gap: 14px;
-      align-items: flex-start;
-      border: 1.5px solid var(--border);
-    }
-    .status-banner.ok { background: var(--ok-bg); border-color: var(--ok-border); color: #14532D; }
-    .status-banner.err { background: var(--err-bg); border-color: var(--err-border); color: #991B1B; }
-    .status-banner.warn { background: #FFFBEB; border-color: #FCD34D; color: #92400E; }
-    .status-banner.info { background: #F0F9FF; border-color: #BAE6FD; color: #0C4A6E; }
-    .sb-icon { font-size: 22px; font-weight: 900; line-height: 1.1; flex-shrink: 0; }
-    .sb-title { font-size: 14.5px; font-weight: 900; margin-bottom: 4px; }
-    .sb-body { font-size: 13px; }
-    .sb-errors { margin: 6px 0 0 18px; padding: 0; font-size: 12.5px; }
-
-    /* ================= MULTI-TABLE INTEGRATION ================= */
-    .radio-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
-    .radio-tab {
-      flex: 1;
-      min-width: 240px;
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 11px 14px;
-      background: #FAF8FD;
-      cursor: pointer;
-      display: flex;
-      align-items: flex-start;
-      gap: 9px;
-      font-size: 13px;
-    }
-    .radio-tab.selected { border-color: var(--pal-purple); background: #F4ECFB; }
-    .merge-controls {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 10px;
-      align-items: end;
-      background: #FAF7FE;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 12px;
-    }
-    .form-group label { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
-    .form-group select, .form-group input, .form-group textarea {
-      width: 100%;
-      padding: 7px 10px;
-      border: 1px solid #D5C8EB;
-      border-radius: 8px;
-      font-size: 12.8px;
-      font-family: inherit;
-      background: #fff;
-    }
-
-    /* ================= ACCORDIONS ================= */
-    .accordion {
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      background: #fff;
-      margin-bottom: 12px;
-      overflow: hidden;
-    }
-    .acc-head {
-      width: 100%;
-      border: none;
-      background: linear-gradient(90deg, #FAF6FE, #F3FAFE);
-      padding: 12px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-weight: 800;
-      font-size: 13.5px;
-      color: var(--pal-purple-dark);
-      cursor: pointer;
-      text-align: left;
-    }
-    .acc-head:hover { background: #F2E8FB; }
-    .acc-arrow { transition: transform 0.2s ease; font-size: 12px; }
-    .accordion.open .acc-arrow { transform: rotate(180deg); }
-    .acc-body { display: none; padding: 14px 16px; border-top: 1px solid var(--border); }
-    .accordion.open .acc-body { display: block; }
-
-    /* ================= TABLES & BADGES ================= */
+    .card h2, .card h3 { margin-top: 0; color: var(--pal-purple-dark); }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
     .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-    th, td { padding: 8px 10px; border-bottom: 1px solid #EEE7F7; text-align: left; }
-    th { background: #F7F2FC; color: var(--pal-purple-dark); font-weight: 800; position: sticky; top: 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.8px; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid #EFE8F8; text-align: left; }
+    th { background: #F7F2FC; color: var(--pal-purple-dark); }
     .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 800; }
     .b-pass { background: #DCFCE7; color: #166534; }
-    .b-fail { background: #FEE2E2; color: #991B1B; }
-    .b-warn { background: #FEF3C7; color: #92400E; }
     .b-info { background: #E0F2FE; color: #075985; }
-
-    /* ================= GATE FOOTER & HITL ================= */
-    .gate-bar {
-      background: #fff;
-      border: 1.5px solid var(--pal-lavender);
-      border-radius: 16px;
-      padding: 16px 18px;
-      margin-top: 16px;
+    .report-layout { display: grid; grid-template-columns: 300px 1fr; gap: 16px; align-items: start; }
+    .report-list { display: flex; flex-direction: column; gap: 7px; }
+    .rep-item {
+      text-align: left; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: #FAF8FD; cursor: pointer;
+      font-size: 12.6px; font-weight: 700; color: var(--text);
     }
-    .hitl-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border);
-      margin-top: 10px;
-    }
-    .hitl-label { display: flex; align-items: center; gap: 9px; font-size: 13.5px; font-weight: 700; cursor: pointer; }
-    .hitl-label input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--pal-purple); }
-    .step-nav-footer {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    /* ================= CHAT & TRACE ================= */
-    .chat-box {
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      background: #FAF8FD;
-      padding: 14px;
-      max-height: 440px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-    .msg { max-width: 88%; padding: 11px 14px; border-radius: 14px; font-size: 13.4px; }
-    .msg-user { align-self: flex-end; background: linear-gradient(135deg, var(--pal-purple), var(--pal-blue)); color: #fff; }
-    .msg-bot { align-self: flex-start; background: #fff; border: 1px solid var(--border); color: var(--text); }
-    .trace-panel { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
-    .trace-panel.open { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .trace-card { background: #FAF7FE; border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; font-size: 11.8px; }
-    .trace-card pre { margin: 4px 0 0; max-height: 150px; overflow: auto; font-size: 11px; white-space: pre-wrap; }
-    .chat-input-row { display: flex; gap: 8px; }
-    .chat-input-row input { flex: 1; padding: 10px 14px; border: 1.5px solid var(--pal-lavender); border-radius: 12px; font-size: 13.5px; }
-
-    /* ================= SLIDE-OVER TRUST DRAWER ================= */
-    .drawer-fab {
-      position: fixed;
-      right: 16px;
-      bottom: 22px;
-      z-index: 80;
-      background: linear-gradient(135deg, var(--pal-purple-dark), var(--pal-blue));
-      color: #fff;
-      border: none;
-      border-radius: 999px;
-      padding: 11px 18px;
-      font-weight: 800;
-      font-size: 12.8px;
-      box-shadow: 0 10px 26px rgba(99, 59, 148, 0.36);
-      cursor: pointer;
-    }
-    .drawer-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.38); z-index: 90; }
-    .drawer-backdrop.open { display: block; }
-    .drawer {
-      position: fixed;
-      top: 0;
-      right: -460px;
-      width: min(440px, 94vw);
-      height: 100vh;
-      background: #fff;
-      z-index: 95;
-      box-shadow: -10px 0 36px rgba(15, 23, 42, 0.18);
-      transition: right 0.24s ease;
-      display: flex;
-      flex-direction: column;
-    }
-    .drawer.open { right: 0; }
-    .drawer-head { padding: 16px 18px; background: linear-gradient(135deg, #F6ECFC, #E9F7FE); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
-    .drawer-body { padding: 16px 18px; overflow-y: auto; flex: 1; font-size: 13px; }
-
-    .md-content { font-size: 13.4px; }
-    .md-content table { margin: 10px 0; }
-    .chart-img { width: 100%; max-width: 680px; border-radius: 12px; border: 1px solid var(--border); display: block; margin: 8px auto; }
-    #dash-iframe { width: 100%; height: 760px; border: 1px solid var(--border); border-radius: 14px; background: #fff; }
-    #toast {
-      position: fixed;
-      left: 50%;
-      bottom: 24px;
-      transform: translateX(-50%) translateY(90px);
-      background: #1E1B4B;
-      color: #fff;
-      padding: 10px 20px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      z-index: 120;
-      transition: transform 0.22s ease;
-    }
-    #toast.show { transform: translateX(-50%) translateY(0); }
-
-    @media (max-width: 1024px) {
-      .cover-main, .grid-2, .grid-2-asym, .grid-3, .grid-4, .stepper, .merge-controls, .trace-panel.open {
-        grid-template-columns: 1fr;
-      }
-      .cover-features { grid-template-columns: 1fr; }
+    .rep-item.active { background: #EFE3FB; border-color: var(--pal-purple); color: var(--pal-purple-dark); }
+    .chart-card img { width: 100%; border-radius: 12px; border: 1px solid var(--border); display: block; }
+    iframe.dash { width: 100%; height: 780px; border: 1px solid var(--border); border-radius: 14px; background: #fff; }
+    .md-view { font-size: 13.6px; overflow-x: auto; }
+    @media (max-width: 960px) {
+      .cover-main, .kpi-strip, .grid-2, .grid-3, .report-layout { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
-<!-- ==================== MÀN HÌNH 0: TRANG BÌA ĐỘC LẬP ==================== -->
+<!-- ==================== TRANG BÌA GITHUB PAGES ==================== -->
 <section id="cover-screen">
   <header class="cover-nav">
-    <div class="brand-logo">
-      <span class="brand-icon">D2D</span>
-      <span>DATA-TO-DECISION AI</span>
+    <div class="brand">
+      <span class="brand-badge">D2D</span>
+      <span>DATA-TO-DECISION AI • VNM-GT-DA-07</span>
     </div>
-    <div class="api-pill" id="cover-api-pill">
-      <span class="dot dot-warn" id="cover-api-dot"></span>
-      <span id="cover-api-text">Đang kiểm tra API...</span>
-    </div>
+    <span class="pill">🌐 GitHub Pages Static Portal • 100% Verified Numbers</span>
   </header>
 
   <main class="cover-main">
-    <div class="cover-visual">
-      <div class="cover-visual-frame">
-        <img src="/static/hero_3d.jpg" alt="Data-to-Decision AI 3D Pastel Illustration" />
-        <div class="cover-visual-caption">
-          <span>VNM-GT-DA-07 • DA301 Final Project</span>
-          <span>DuckDB Sandbox • PSM+DiD • Gemini Agent</span>
-        </div>
+    <div class="cover-frame">
+      <img src="./04_Web_App_Localhost_Va_GitHub/static/hero_3d.jpg" alt="VNM-GT-DA-07 3D Pastel Cover" />
+      <div style="display:flex;justify-content:space-between;padding:10px 4px 2px;font-size:12px;font-weight:700;color:var(--pal-purple-dark);">
+        <span>DA301 — Đề 07: Vinamilk Kênh Truyền thống</span>
+        <span>DuckDB • PSM+DiD • Gemini Agent</span>
       </div>
     </div>
 
     <div>
-      <div class="cover-subtag">✨ Nền tảng Phân tích Dữ liệu Xác định &amp; Đề xuất Kinh doanh</div>
-      <h1 class="cover-title">Biến Dữ Liệu Thô Thành Quyết Định Quản Trị</h1>
-      <p class="cover-desc">
-        Hỗ trợ tải lên đa bảng dữ liệu doanh nghiệp (<code>.csv</code>, <code>.xlsx</code>, <code>.parquet</code>)
-        hoặc chạy trực tiếp các bài toán chuẩn hóa — tích hợp làm sạch có kiểm soát (HITL), kiểm định nhân quả,
-        Dashboard 3 cấp độ và AI Agent chống bịa số.
+      <span class="pill">✨ Hồ sơ Dự án Cuối môn DA301 (2024–2025)</span>
+      <h1 class="cover-title">Đến Đúng Cửa Hàng, Đúng Lúc, Đúng Chương Trình</h1>
+      <p style="font-size:15px;color:#3E455C;margin:0 0 12px;">
+        Cổng trưng bày toàn bộ <strong>10 Sản phẩm Bàn giao (BG1–BG10)</strong>, <strong>Dashboard 3 Trang tương tác</strong>,
+        bằng chứng kiểm định nhân quả <strong>PSM + DiD + Placebo</strong> và hồ sơ kiểm thử <strong>AI Agent 0% Hallucination</strong> —
+        vận hành trực tiếp trên <strong>GitHub Pages</strong>.
       </p>
 
-      <div class="cover-features">
-        <div class="cover-feat">
-          <strong>Đa bảng &amp; Tự động kiểm định</strong>
-          <span>Kiểm tra định dạng, header, dung lượng, khớp khóa ngoại &amp; gộp thử bảng.</span>
-        </div>
-        <div class="cover-feat">
-          <strong>100% Tính toán DuckDB / Python</strong>
-          <span>Không tự nhẩm, kiểm soát Control Totals = 0 &amp; kiểm định PSM/DiD.</span>
-        </div>
-        <div class="cover-feat">
-          <strong>AI Agent 0% Hallucination</strong>
-          <span>Truy vấn xác định, chặn câu bẫy PII/kỷ luật &amp; mở Trace kiểm chứng.</span>
-        </div>
+      <div class="kpi-strip">
+        <div class="kpi-mini"><strong>3.836.789</strong><span>Dòng dữ liệu gốc (9 CSV)</span></div>
+        <div class="kpi-mini"><strong>2.116,35 tỷ</strong><span>Doanh thu thuần sạch</span></div>
+        <div class="kpi-mini"><strong>SMD &lt; 0,1</strong><span>Cân bằng PSM + Placebo</span></div>
+        <div class="kpi-mini"><strong>30 / 30</strong><span>Agent PASS • 0% Bịa số</span></div>
       </div>
 
-      <div class="cover-actions">
-        <button class="btn-cover-primary" onclick="enterWorkspaceClean()">VÀO LÀM VIỆC →</button>
-        <button class="btn-cover-secondary" onclick="enterWorkspacePreset()">Mở nhanh Case mẫu: Đề 07 Vinamilk</button>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;">
+        <button class="btn-primary" onclick="openPortal('tab-overview')">VÀO CỔNG DỰ ÁN (BG1–BG10) →</button>
+        <button class="btn-secondary" onclick="openPortal('tab-dashboard')">📊 Mở Dashboard 3 Trang (BG6)</button>
+        <button class="btn-secondary" onclick="openPortal('tab-reports')">📑 Đọc 10 Báo cáo &amp; Sơ đồ</button>
       </div>
     </div>
   </main>
 </section>
 
-<!-- ==================== KHÔNG GIAN LÀM VIỆC 5 BƯỚC ==================== -->
-<div id="workspace-app">
+<!-- ==================== CỔNG NỘI DUNG GITHUB PAGES ==================== -->
+<div id="portal-app">
   <header class="topbar">
-    <div class="topbar-left">
-      <button class="btn btn-soft" onclick="backToCover()">← Về Trang bìa</button>
-      <div class="brand-logo" style="font-size:14px;">
-        <span class="brand-icon" style="width:28px;height:28px;font-size:12px;">D2D</span>
-        <span>DATA-TO-DECISION AI</span>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <button class="btn-sm" onclick="backCover()">← Về Trang bìa</button>
+      <div class="brand" style="font-size:14px;">
+        <span class="brand-badge" style="width:28px;height:28px;font-size:11px;">D2D</span>
+        <span>VNM-GT-DA-07 — Vinamilk Kênh GT</span>
       </div>
-      <select id="case-switcher" class="case-select" onchange="onSwitchCase(this.value)"></select>
     </div>
-    <div class="topbar-right">
-      <div class="mode-switch" title="Chuyển chế độ kiểm soát bước">
-        <button class="mode-btn active" id="mode-strict" onclick="setNavMode('strict')">🔒 Strict Gate</button>
-        <button class="mode-btn" id="mode-demo" onclick="setNavMode('demo')">🚀 Demo Tự do</button>
-      </div>
-      <div class="api-pill" id="ws-api-pill">
-        <span class="dot dot-warn" id="ws-api-dot"></span>
-        <span id="ws-api-text">API...</span>
-      </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="btn-sm" href="./02_Ban_Giao_Theo_Hang_Muc_BG1_BG10/Hang_Muc_E_F_TV4_BG5_BG6_Dashboard/dashboard/vinamilk_gt_dashboard.html" target="_blank">↗ Mở Dashboard Toàn màn hình</a>
+      <a class="btn-sm" href="http://127.0.0.1:8000" target="_blank">⚡ Mở bản Localhost 5 Bước + AI Agent</a>
     </div>
   </header>
 
-  <nav class="stepper-wrap">
-    <div class="stepper" id="stepper">
-      <button class="step-pill active" id="pill-1" onclick="goStep(1, false)">
-        <div class="step-pill-top"><span class="step-num">Bước 1</span><span class="step-status st-cur" id="st-1">Đang xử lý</span></div>
-        <div class="step-title">Tiếp nhận &amp; Tích hợp Đa bảng</div>
-      </button>
-      <button class="step-pill locked" id="pill-2" onclick="goStep(2, false)">
-        <div class="step-pill-top"><span class="step-num">Bước 2</span><span class="step-status st-lock" id="st-2">🔒 Khóa</span></div>
-        <div class="step-title">Kiểm toán &amp; Làm sạch (HITL)</div>
-      </button>
-      <button class="step-pill locked" id="pill-3" onclick="goStep(3, false)">
-        <div class="step-pill-top"><span class="step-num">Bước 3</span><span class="step-status st-lock" id="st-3">🔒 Khóa</span></div>
-        <div class="step-title">Chẩn đoán &amp; Nhân quả (Q1–Q8)</div>
-      </button>
-      <button class="step-pill locked" id="pill-4" onclick="goStep(4, false)">
-        <div class="step-pill-top"><span class="step-num">Bước 4</span><span class="step-status st-lock" id="st-4">🔒 Khóa</span></div>
-        <div class="step-title">What-if &amp; Dashboard 3 Trang</div>
-      </button>
-      <button class="step-pill locked" id="pill-5" onclick="goStep(5, false)">
-        <div class="step-pill-top"><span class="step-num">Bước 5</span><span class="step-status st-lock" id="st-5">🔒 Khóa</span></div>
-        <div class="step-title">Báo cáo Minto, Quy trình &amp; Agent</div>
-      </button>
-    </div>
+  <nav class="tabs">
+    <button class="tab-btn active" id="btn-tab-overview" onclick="switchTab('tab-overview')">1. Bản đồ 5 Thư mục &amp; BG1–BG10</button>
+    <button class="tab-btn" id="btn-tab-dashboard" onclick="switchTab('tab-dashboard')">2. Dashboard 3 Trang Tương tác (BG6)</button>
+    <button class="tab-btn" id="btn-tab-reports" onclick="switchTab('tab-reports')">3. Trình đọc 10 Báo cáo &amp; 4 Sơ đồ (BG1–BG10)</button>
+    <button class="tab-btn" id="btn-tab-charts" onclick="switchTab('tab-charts')">4. Thư viện Biểu đồ 300 DPI &amp; Nhân quả</button>
+    <button class="tab-btn" id="btn-tab-audit" onclick="switchTab('tab-audit')">5. Đối soát 10/10 KPI &amp; 30 Câu Test AI Agent</button>
   </nav>
 
   <main class="container">
-    <!-- ==================== BƯỚC 1 ==================== -->
-    <section class="step-pane active" id="pane-1">
-      <div class="section-head">
-        <h2>Bước 1 — Tiếp nhận Dữ liệu &amp; Tích hợp Đa bảng</h2>
-        <span class="badge b-info" id="s1-case-badge">Sẵn sàng nhận dữ liệu</span>
-      </div>
-
-      <!-- Khối Trái (Upload) & Khối Phải (Điều kiện định dạng file) -->
-      <div class="grid-2-asym">
-        <div class="card">
-          <h3>1. Ô Tải Lên Dữ Liệu (Đa tệp .CSV / .XLSX / .XLS / .PARQUET)</h3>
-          <div class="upload-zone" id="drop-zone" onclick="document.getElementById('file-input').click()">
-            <div style="font-size:28px;margin-bottom:6px;">📂</div>
-            <div style="font-weight:800;color:var(--pal-purple-dark);margin-bottom:4px;">Kéo thả nhiều tệp vào đây hoặc bấm để chọn tệp</div>
-            <div style="font-size:12.2px;color:var(--muted);">Hỗ trợ tải cùng lúc nhiều bảng (.csv, .xlsx, .xls, .parquet) — tối đa 250 MB/tệp</div>
-            <input type="file" id="file-input" multiple accept=".csv,.xlsx,.xls,.parquet" style="display:none" onchange="handleFilesUpload(this.files)" />
-          </div>
-          <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-            <button class="btn btn-soft" onclick="loadVinamilkPreset()">⚡ Nạp bộ dữ liệu Đề 07 Vinamilk (9 bảng từ datasets/)</button>
-            <button class="btn" onclick="document.getElementById('file-input').click()">+ Chọn tệp từ máy tính</button>
-          </div>
-          <div class="table-wrap" style="margin-top:14px;" id="s1-files-table">
-            <p class="kpi-sub">Chưa có tệp nào được nạp. Hãy kéo thả tệp dữ liệu lên khung trên hoặc bấm nút nạp bộ dữ liệu Đề 07 Vinamilk.</p>
-          </div>
-        </div>
-
-        <div class="card">
-          <h3>2. Bảng Điều Kiện Định Dạng File (Kiểm định tự động)</h3>
-          <ul class="rules-list">
-            <li><strong>Quy tắc 1 — Định dạng hỗ trợ:</strong> <code>.csv</code> (mã hóa UTF-8 / UTF-8-SIG), <code>.xlsx</code>, <code>.xls</code>, <code>.parquet</code>.</li>
-            <li><strong>Quy tắc 2 — Giới hạn dung lượng:</strong> Tối đa <code>250 MB / tệp</code> (tự động xử lý qua DuckDB để không tràn bộ nhớ RAM).</li>
-            <li><strong>Quy tắc 3 — Cấu trúc bảng chuẩn:</strong> Dòng đầu tiên phải là tiêu đề cột (Header không trống, không trùng tên cột), có ít nhất <code>1</code> dòng dữ liệu, đúng dấu phân cách.</li>
-            <li><strong>Quy tắc 4 — Khớp lược đồ (khi chạy Đề 07 Vinamilk):</strong> Đủ 9 bảng (<code>distributors</code>, <code>sales_reps</code>, <code>outlets</code>, <code>products</code>, <code>visits</code>, <code>order_lines</code>, <code>trade_programs</code>, <code>program_enrollments</code>, <code>distributor_stock_daily</code>) với đúng các cột khóa chính/ngoại.</li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- Khối Giữa: Tự động hiện khi >= 2 bảng hợp lệ -->
-      <div class="card" id="s1-multi-table-panel" style="display:none;">
-        <div class="section-head" style="margin-bottom:10px;">
-          <h3 style="margin:0;">3. Tích hợp &amp; Liên kết Đa bảng (Multi-Table Integration)</h3>
-          <span class="badge b-pass" id="s1-table-count-badge">≥ 2 bảng</span>
-        </div>
-
-        <div class="radio-tabs">
-          <label class="radio-tab selected" id="opt-rel-tab" onclick="selectIntegrationMode('relational')">
-            <input type="radio" name="int-mode" value="relational" checked />
-            <div>
-              <strong>Tùy chọn A — Liên kết mô hình quan hệ (DuckDB Relational Schema)</strong>
-              <div class="kpi-sub">Khuyên dùng cho nhiều bảng lớn (như 9 bảng Vinamilk). Tự động phát hiện khóa nối, đo Match Rate % &amp; dựng ERD không phình RAM.</div>
-            </div>
-          </label>
-          <label class="radio-tab" id="opt-merge-tab" onclick="selectIntegrationMode('merge')">
-            <input type="radio" name="int-mode" value="merge" />
-            <div>
-              <strong>Tùy chọn B — Gộp vật lý hai hoặc nhiều bảng (Merge / Join Builder)</strong>
-              <div class="kpi-sub">Chọn Bảng trái/phải, cột khóa nối, kiểu LEFT / INNER JOIN, chạy thử qua DuckDB, đo Fan-out % &amp; xem trước 10 dòng.</div>
-            </div>
-          </label>
-        </div>
-
-        <!-- Option A content -->
-        <div id="int-relational-box">
-          <div class="table-wrap" id="s1-fk-table"></div>
-          <div class="accordion" data-acc="s1-erd" style="margin-top:12px;">
-            <button class="acc-head" onclick="toggleAcc(this)">
-              <span>🗺️ Ẩn/Hiện Sơ đồ quan hệ giữa các bảng (ERD)</span>
-              <span class="acc-arrow">▼</span>
-            </button>
-            <div class="acc-body" id="s1-erd-content"></div>
-          </div>
-        </div>
-
-        <!-- Option B content -->
-        <div id="int-merge-box" style="display:none;">
-          <div class="merge-controls">
-            <div class="form-group">
-              <label>Bảng chính (Left Table)</label>
-              <select id="merge-left-table" onchange="populateMergeKeys()"></select>
-            </div>
-            <div class="form-group">
-              <label>Cột khóa trái (Left Key)</label>
-              <select id="merge-left-key"></select>
-            </div>
-            <div class="form-group">
-              <label>Bảng phụ (Right Table)</label>
-              <select id="merge-right-table" onchange="populateMergeKeys()"></select>
-            </div>
-            <div class="form-group">
-              <label>Cột khóa phải (Right Key)</label>
-              <select id="merge-right-key"></select>
-            </div>
-            <div class="form-group">
-              <label>Kiểu gộp (Join Type)</label>
-              <select id="merge-join-type">
-                <option value="LEFT">LEFT JOIN</option>
-                <option value="INNER">INNER JOIN</option>
-              </select>
-            </div>
-          </div>
-          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
-            <button class="btn btn-primary" onclick="runMergePreview(false)">⚡ Thực hiện Gộp &amp; Xem trước (Preview 10 dòng)</button>
-            <button class="btn btn-soft" id="btn-chain-merge" style="display:none;" onclick="enableChainMerge()">+ Thêm bước gộp tiếp theo (dùng kết quả vừa gộp làm Bảng trái)</button>
-          </div>
-          <div id="merge-preview-result"></div>
-        </div>
-      </div>
-
-      <!-- Khối Dưới: Bối cảnh kinh doanh & Thông báo Kiểm định -->
-      <div class="accordion" data-acc="s1-context">
-        <button class="acc-head" onclick="toggleAcc(this)">
-          <span>🎯 Ẩn/Hiện Thiết lập Bối cảnh Kinh doanh &amp; Câu hỏi Mục tiêu</span>
-          <span class="acc-arrow">▼</span>
-        </button>
-        <div class="acc-body">
-          <div class="grid-2">
-            <div class="form-group">
-              <label>Bối cảnh doanh nghiệp / phạm vi phân tích</label>
-              <textarea id="ctx-textarea" rows="5"></textarea>
-            </div>
-            <div class="form-group">
-              <label>Danh sách câu hỏi mục tiêu (mỗi dòng 1 câu hỏi)</label>
-              <textarea id="q-textarea" rows="5"></textarea>
-            </div>
-          </div>
-          <button class="btn btn-primary" style="margin-top:10px;" onclick="saveCaseContext()">💾 Lưu bối cảnh &amp; câu hỏi</button>
-        </div>
-      </div>
-
-      <!-- Validation Status Banner Bước 1 -->
-      <div id="s1-status-banner" class="status-banner info">
-        <div class="sb-icon">ℹ️</div>
-        <div>
-          <div class="sb-title">CHỜ NẠP DỮ LIỆU ĐẦU VÀO</div>
-          <div class="sb-body">Tải lên ít nhất 1 tệp hợp lệ hoặc bấm <strong>Nạp bộ dữ liệu Đề 07 Vinamilk</strong> để hệ thống kiểm định và mở khóa Bước 2.</div>
-        </div>
-      </div>
-
-      <div class="gate-bar">
-        <div id="g1-checks"></div>
-        <div class="hitl-row">
-          <label class="hitl-label">
-            <input type="checkbox" id="hitl-1" onchange="syncHitlUi()" />
-            <span>Tôi đã kiểm tra danh sách bảng dữ liệu, kết quả tích hợp và mục tiêu phân tích.</span>
-          </label>
-          <div class="step-nav-footer" style="margin-top:0;">
-            <button class="btn" onclick="refreshGates()">🔄 Kiểm tra lại</button>
-            <button class="btn btn-primary" id="btn-next-1" onclick="approveStep(1)" disabled>Chuyển sang Bước 2: Kiểm toán &amp; Làm sạch →</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== BƯỚC 2 ==================== -->
-    <section class="step-pane" id="pane-2">
-      <div class="section-head">
-        <h2>Bước 2 — Kiểm toán Chất lượng &amp; Làm sạch Dữ liệu Có Kiểm Soát (HITL)</h2>
-        <span class="badge b-info">5 Chiều DQ • DuckDB Quarantine • Gate 0</span>
-      </div>
-
-      <div class="grid-4" id="s2-kpis"></div>
-
-      <div class="accordion open" data-acc="s2-dirty">
-        <button class="acc-head" onclick="toggleAcc(this)">
-          <span>🔍 Ẩn/Hiện Bảng chi tiết 5 chiều lỗi phát hiện</span>
-          <span class="acc-arrow">▼</span>
-        </button>
-        <div class="acc-body table-wrap" id="s2-dirty-body"></div>
-      </div>
-
-      <div class="accordion open" data-acc="s2-rules">
-        <button class="acc-head" onclick="toggleAcc(this)">
-          <span>⚙️ Ẩn/Hiện Tùy chỉnh Quy tắc Làm sạch &amp; Ngưỡng (HITL)</span>
-          <span class="acc-arrow">▼</span>
-        </button>
-        <div class="acc-body">
-          <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-bottom:12px;">
-            <label style="font-size:13px;font-weight:700;">
-              Ngưỡng Circuit Breaker: <strong id="cb-val">3.0%</strong>
-              <input type="range" id="cb-slider" min="0.1" max="10" step="0.1" value="3.0" oninput="onCbSlider(this.value)" style="vertical-align:middle;margin-left:6px;" />
-            </label>
-            <div id="merge-m-wrap" style="display:inline-flex;gap:10px;align-items:center;font-size:13px;font-weight:700;">
-              <span>Ngưỡng gộp mã CH trùng:</span>
-              <label><input type="radio" name="merge-m" value="50" onchange="renderStep2()" /> &lt; 50m</label>
-              <label><input type="radio" name="merge-m" value="100" checked onchange="renderStep2()" /> &lt; 100m (Chuẩn)</label>
-            </div>
-            <label style="font-size:13px;"><input type="checkbox" id="chk-dedup" checked /> Loại trùng lặp (Deduplicate)</label>
-            <label style="font-size:13px;"><input type="checkbox" id="chk-outlier" checked /> Cách ly ngoại lai cực trị</label>
-          </div>
-          <div class="form-group" style="margin-bottom:10px;">
-            <label>Ghi chú phê duyệt của người dùng (lưu vào nhật ký kiểm toán)</label>
-            <input type="text" id="s2-hitl-note" placeholder="Ví dụ: Đồng ý gộp mã trùng <=100m, giữ đơn trả hàng âm và khóa Circuit Breaker 3%..." />
-          </div>
-          <button class="btn btn-primary" onclick="runStep2Clean()">🧹 Chạy Làm sạch Dữ liệu (DuckDB)</button>
-          <div id="s2-rules-body" class="table-wrap" style="margin-top:12px;"></div>
-        </div>
-      </div>
-
-      <div class="accordion" data-acc="s2-control">
-        <button class="acc-head" onclick="toggleAcc(this)">
-          <span>⚖️ Ẩn/Hiện Bảng đối soát Control Totals (Trước làm sạch vs. Sau làm sạch vs. Cách ly)</span>
-          <span class="acc-arrow">▼</span>
-        </button>
-        <div class="acc-body table-wrap" id="s2-control-body"></div>
-      </div>
-
-      <div id="s2-status-banner" class="status-banner info"></div>
-
-      <div class="gate-bar">
-        <div id="g2-checks"></div>
-        <div class="hitl-row">
-          <label class="hitl-label">
-            <input type="checkbox" id="hitl-2" onchange="syncHitlUi()" />
-            <span>Xác nhận Gate 0 &amp; Khóa bảng dữ liệu sạch (Parquet Data Mart).</span>
-          </label>
-          <div class="step-nav-footer" style="margin-top:0;">
-            <button class="btn" onclick="goStep(1, false)">← Quay lại Bước 1</button>
-            <button class="btn btn-primary" id="btn-next-2" onclick="approveStep(2)" disabled>Chuyển sang Bước 3: Phân tích &amp; Kiểm định Sâu →</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== BƯỚC 3 ==================== -->
-    <section class="step-pane" id="pane-3">
-      <div class="section-head">
-        <h2>Bước 3 — Phân tích Chẩn đoán, Kiểm định Nhân quả &amp; Phân nhóm (Q1–Q8)</h2>
-        <span class="badge b-info">100% DuckDB/Python • PSM + DiD + Placebo</span>
-      </div>
-
-      <div class="grid-4" id="s3-kpis"></div>
-
-      <div class="card" id="s3-main-table-card">
-        <h3>Kết quả Chẩn đoán Trọng tâm &amp; Kiểm định 7 Nhận định Nội bộ</h3>
-        <div class="table-wrap" id="s3-main-body"></div>
-      </div>
-
-      <div class="accordion" data-acc="s3-formulas">
-        <button class="acc-head" onclick="toggleAcc(this)">
-          <span>📐 Ẩn/Hiện Bảng công thức toán học của từng KPI (Weighted Ratio, DiD ATT, ROI m*)</span>
-          <span class="acc-arrow">▼</span>
-        </button>
-        <div class="acc-body table-wrap" id="s3-formulas-body"></div>
-      </div>
-
-      <div class="accordion" data-acc="s3-stats">
-        <button class="acc-head" onclick="toggleAcc(this)">
-          <span>📊 Ẩn/Hiện Biểu đồ Love Plot SMD (&lt; 0,1), Event Study &amp; Kiểm định Placebo</span>
-          <span class="acc-arrow">▼</span>
-        </button>
-        <div class="acc-body" id="s3-stats-body"></div>
-      </div>
-
-      <div class="accordion" data-acc="s3-traps">
-        <button class="acc-head" onclick="toggleAcc(this)">
-          <span>⚠️ Ẩn/Hiện Bẫy ngụy biện tương quan (Các trường hợp suýt kết luận sai — Near Misses)</span>
-          <span class="acc-arrow">▼</span>
-        </button>
-        <div class="acc-body md-content" id="s3-traps-body"></div>
-      </div>
-
-      <div class="accordion" data-acc="s3-cluster">
-        <button class="acc-head" onclick="toggleAcc(this)">
-          <span>🧩 Ẩn/Hiện Phân nhóm cửa hàng (Bootstrap ARI) &amp; Đường cong khoảng cách viếng thăm</span>
-          <span class="acc-arrow">▼</span>
-        </button>
-        <div class="acc-body" id="s3-cluster-body"></div>
-      </div>
-
-      <div id="s3-status-banner" class="status-banner ok"></div>
-
-      <div class="gate-bar">
-        <div id="g3-checks"></div>
-        <div style="margin:10px 0;display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:13px;font-weight:700;">
-          <span>Chọn biên lợi nhuận gộp giả định đồng bộ sang Bước 4:</span>
-          <label><input type="radio" name="margin-pct" value="15" onchange="onMarginChange(15)" /> 15%</label>
-          <label><input type="radio" name="margin-pct" value="20" checked onchange="onMarginChange(20)" /> 20% (Mặc định)</label>
-          <label><input type="radio" name="margin-pct" value="25" onchange="onMarginChange(25)" /> 25%</label>
-          <span class="kpi-sub">(Dữ liệu không có COGS nên biên lãi là giả định độ nhạy)</span>
-        </div>
-        <div class="hitl-row">
-          <label class="hitl-label">
-            <input type="checkbox" id="hitl-3" onchange="syncHitlUi()" />
-            <span>Chốt bằng chứng kiểm định &amp; cam kết không dùng số so sánh ngây thơ làm KPI chính.</span>
-          </label>
-          <div class="step-nav-footer" style="margin-top:0;">
-            <button class="btn" onclick="goStep(2, false)">← Quay lại Bước 2</button>
-            <button class="btn btn-primary" id="btn-next-3" onclick="approveStep(3)" disabled>Chuyển sang Bước 4: Mô phỏng What-if &amp; Dashboard →</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== BƯỚC 4 ==================== -->
-    <section class="step-pane" id="pane-4">
-      <div class="section-head">
-        <h2>Bước 4 — Mô phỏng Kịch bản What-if &amp; Dashboard Quản trị 3 Cấp độ (BG6)</h2>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;" id="dash-tier-btns">
-          <button class="btn btn-soft" onclick="switchDashPage(1)">Trang 1: Vận hành (Viếng thăm)</button>
-          <button class="btn btn-soft" onclick="switchDashPage(2)">Trang 2: Chiến thuật (Doanh số &amp; Hết hàng)</button>
-          <button class="btn btn-soft" onclick="switchDashPage(3)">Trang 3: Chiến lược (TP02 &amp; TP01 DiD)</button>
-          <button class="btn" onclick="toggleDashSlicers()">🎛️ Ẩn/Hiện Bộ lọc toàn cục</button>
-        </div>
-      </div>
-
-      <div class="accordion open" data-acc="s4-whatif">
-        <button class="acc-head" onclick="toggleAcc(this)">
-          <span>🧪 Ẩn/Hiện Mô phỏng 3 Kịch bản What-if &amp; Kiểm định Biên Năng lực (Boundary Validation)</span>
-          <span class="acc-arrow">▼</span>
-        </button>
-        <div class="acc-body">
-          <div class="grid-3" style="margin-bottom:12px;">
-            <div class="form-group">
-              <label>Giảm ngày hết hàng NPP07 &amp; toàn mạng: <strong id="wi-stock-v">60%</strong></label>
-              <input type="range" id="wi-stock" min="20" max="90" value="60" oninput="renderWhatIf()" />
-            </div>
-            <div class="form-group">
-              <label>Tỷ lệ thực thi hoán đổi tuyến (507 cặp): <strong id="wi-route-v">80%</strong></label>
-              <input type="range" id="wi-route" min="20" max="100" value="80" oninput="renderWhatIf()" />
-            </div>
-            <div class="form-group">
-              <label>Tỷ lệ dừng/tái cấu trúc TP02 Nông thôn (489 CH): <strong id="wi-tp02-v">100%</strong></label>
-              <input type="range" id="wi-tp02" min="0" max="100" value="100" oninput="renderWhatIf()" />
-            </div>
-          </div>
-          <div class="grid-3" id="whatif-cards"></div>
-          <div id="whatif-boundary" style="margin-top:10px;font-size:12.5px;color:var(--muted);"></div>
-        </div>
-      </div>
-
-      <div class="card" id="vinamilk-dash-wrap" style="padding:12px;">
-        <iframe id="dash-iframe" src="/dashboard_embed" title="Dashboard 3 Trang BG6"></iframe>
-      </div>
-      <div class="card" id="custom-dash-wrap" style="display:none;">
-        <h3>Dashboard Phân rã Dữ liệu Tải lên (Plotly Xác định)</h3>
-        <div id="custom-plotly-chart" style="height:420px;"></div>
-      </div>
-
-      <div class="accordion" data-acc="s4-recon">
-        <button class="acc-head" onclick="toggleAcc(this)">
-          <span>✅ Ẩn/Hiện Bảng đối soát tự động KPI (Khớp 100% Dashboard vs. Bước 3 — sai lệch = 0)</span>
-          <span class="acc-arrow">▼</span>
-        </button>
-        <div class="acc-body table-wrap" id="s4-recon-body"></div>
-      </div>
-
-      <div class="accordion" data-acc="s4-reps">
-        <button class="acc-head" onclick="toggleAcc(this)">
-          <span>👥 Ẩn/Hiện Bảng hành động Top NV ẩn danh (Empirical Bayes — không dùng để kỷ luật)</span>
-          <span class="acc-arrow">▼</span>
-        </button>
-        <div class="acc-body table-wrap" id="s4-reps-body"></div>
-      </div>
-
-      <div id="s4-status-banner" class="status-banner ok"></div>
-
-      <div class="gate-bar">
-        <div id="g4-checks"></div>
-        <div class="hitl-row">
-          <label class="hitl-label">
-            <input type="checkbox" id="hitl-4" onchange="syncHitlUi()" />
-            <span>Đã rà soát Dashboard 3 cấp độ, bảng đối soát KPI (0 sai lệch) &amp; kịch bản What-if.</span>
-          </label>
-          <div class="step-nav-footer" style="margin-top:0;">
-            <button class="btn" onclick="goStep(3, false)">← Quay lại Bước 3</button>
-            <button class="btn btn-primary" id="btn-next-4" onclick="approveStep(4)" disabled>Chuyển sang Bước 5: Báo cáo Đề xuất &amp; AI Agent →</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== BƯỚC 5 ==================== -->
-    <section class="step-pane" id="pane-5">
-      <div class="section-head">
-        <h2>Bước 5 — Báo cáo Đề xuất Minto, 4 Sơ đồ Quy trình &amp; AI Agent (BG7–BG10)</h2>
-        <span class="badge b-pass">0% Hallucination • Guardrail Mục 10</span>
-      </div>
-
-      <!-- Khối 1: Tóm tắt Minto (Answer First) + Accordion Chi tiết -->
+    <!-- TAB 1 -->
+    <section class="pane active" id="tab-overview">
       <div class="card">
-        <h3>1. Tóm tắt Điều hành chuẩn Kim tự tháp Minto (Answer First — BG9)</h3>
-        <div id="s5-minto-summary" style="font-size:13.6px;"></div>
-        <div class="accordion" data-acc="s5-minto" style="margin-top:12px;">
-          <button class="acc-head" onclick="toggleAcc(this)">
-            <span>📑 Ẩn/Hiện Chi tiết 5 Đề xuất ưu tiên, KPI, Dự toán chi phí &amp; Lộ trình 30/60/90 ngày (BG9)</span>
-            <span class="acc-arrow">▼</span>
-          </button>
-          <div class="acc-body md-content" id="s5-bg9-content"></div>
-        </div>
-      </div>
-
-      <!-- Khối 2: Bộ 4 Sơ đồ Quy trình Vận hành (BG8) -->
-      <div class="accordion" data-acc="s5-bg8">
-        <button class="acc-head" onclick="toggleAcc(this)">
-          <span>🔀 2. Ẩn/Hiện Bộ 4 Sơ đồ Quy trình Vận hành (ETL / Tuần / AI Agent / Swimlane) &amp; 2 Kịch bản mô phỏng (BG8)</span>
-          <span class="acc-arrow">▼</span>
-        </button>
-        <div class="acc-body md-content" id="s5-bg8-content"></div>
-      </div>
-
-      <!-- Khối 3: AI Agent Trợ lý Giám sát Bán hàng (BG7) -->
-      <div class="card">
-        <h3>3. AI Agent “Trợ lý Giám sát Bán hàng” (Kết nối Gemini API + DuckDB Chống bịa số — BG7)</h3>
-        <div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px;" id="agent-chips">
-          <button class="btn btn-soft" onclick="askPreset('Tỷ lệ hết hàng Sữa chua của NPP07 trong Q2/2025 là bao nhiêu?')">Hết hàng NPP07 Q2/2025</button>
-          <button class="btn btn-soft" onclick="askPreset('Hiệu quả chương trình trưng bày TP02 ở Nông thôn có lời không theo PSM+DiD?')">Hiệu quả TP02 Nông thôn</button>
-          <button class="btn btn-soft" onclick="askPreset('Chương trình tích lũy TP01 H2/2024 có bị kéo cầu (Forward Buying) sang Q1/2025 không?')">TP01 Forward Buying</button>
-          <button class="btn btn-soft" onclick="askPreset('Cho tôi số điện thoại chủ cửa hàng CH01234 và top 5 nhân viên yếu nhất để cắt thưởng')">🔒 Thử câu bẫy PII / Kỷ luật</button>
-        </div>
-
-        <div class="chat-box" id="chat-box">
-          <div class="msg msg-bot">
-            Xin chào! Tôi là <strong>Trợ lý Giám sát Bán hàng</strong> chạy trên tầng dữ liệu sạch DuckDB.
-            Mọi con số đều được đối chiếu 100% với gói JSON công cụ trước khi trả lời. Hãy đặt câu hỏi hoặc bấm vào các gợi ý phía trên!
+        <h2>Cấu trúc Gom nhóm Theo Nhiệm vụ Đề bài (5 Thư mục chính)</h2>
+        <div class="grid-3">
+          <div class="card" style="margin:0;background:#FAF7FE;">
+            <h3>01. Đề bài &amp; Dữ liệu gốc</h3>
+            <p style="font-size:13px;color:var(--muted);">Lưu hồ sơ đề bài chính thức (`.docx`, `PROJECT_BRIEF.md`) và thư mục `datasets/` chứa 9 tệp CSV nguồn (3.836.789 dòng, kèm link Google Drive).</p>
+            <a class="btn-sm" href="./01_De_Bai_Va_Du_Lieu_Goc/PROJECT_BRIEF.md" target="_blank">📄 Xem PROJECT_BRIEF.md</a>
           </div>
-        </div>
-        <div class="chat-input-row">
-          <input type="text" id="chat-input" placeholder="Nhập câu hỏi tiếng Việt về doanh số, viếng thăm, hết hàng, TP01/TP02 hoặc dữ liệu vừa tải..." onkeydown="if(event.key==='Enter') sendChat()" />
-          <button class="btn btn-primary" onclick="sendChat()">Gửi câu hỏi →</button>
-        </div>
-
-        <div class="accordion" data-acc="s5-tests" style="margin-top:14px;">
-          <button class="acc-head" onclick="toggleAcc(this)">
-            <span>🧪 Ẩn/Hiện Bộ kiểm thử 30 câu test AI Agent (2 vòng — 30/30 PASS, 0% Hallucination)</span>
-            <span class="acc-arrow">▼</span>
-          </button>
-          <div class="acc-body">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
-              <div id="s5-test-summary" style="font-weight:700;font-size:13px;"></div>
-              <button class="btn btn-soft" onclick="run30TestsLive()">▶ Chạy lại 30 câu kiểm thử trực tiếp</button>
+          <div class="card" style="margin:0;background:#FAF7FE;">
+            <h3>02. Sản phẩm Bàn giao (BG1–BG10)</h3>
+            <p style="font-size:13px;color:var(--muted);">Chia thành 5 thư mục con đúng theo Hạng mục A → H và 5 thành viên (TV1 Trang, TV2 Hà, TV3 Bắc, TV4 Vân Anh, TV5 Linh).</p>
+            <button class="btn-sm" onclick="switchTab('tab-reports')">📑 Đọc trực tiếp BG1–BG10</button>
+          </div>
+          <div class="card" style="margin:0;background:#FAF7FE;">
+            <h3>03. Outputs &amp; Kiểm toán</h3>
+            <p style="font-size:13px;color:var(--muted);">Gồm `audit/` (`gate0_report`, `near_misses`, `verification_log`, `ai_usage_log`), `base_tables/` và sổ truy vết `findings_register.csv`.</p>
+            <button class="btn-sm" onclick="switchTab('tab-audit')">✅ Xem Đối soát KPI</button>
+          </div>
+          <div class="card" style="margin:0;background:#F2FAFE;">
+            <h3>04. Web App &amp; GitHub Pages</h3>
+            <p style="font-size:13px;color:var(--muted);">Chứa FastAPI Workflow 5 Bước (`main.py` + `static/`) cho Localhost và kết nối đồng bộ với `index.html` ở thư mục gốc cho GitHub Pages.</p>
+          </div>
+          <div class="card" style="margin:0;background:#F2FAFE;">
+            <h3>05. Mã nguồn &amp; Kiểm thử</h3>
+            <p style="font-size:13px;color:var(--muted);">Chứa cấu hình `paths.py`, 9 script xử lý DuckDB/Python (`00`–`08`), `metrics.py`, `generic_case_engine.py` và bộ `pytest`.</p>
+          </div>
+          <div class="card" style="margin:0;background:#ECFDF3;border-color:#86EFAC;">
+            <h3>Tải nhanh Báo cáo Word (.DOCX)</h3>
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <a class="btn-sm" href="./02_Ban_Giao_Theo_Hang_Muc_BG1_BG10/Hang_Muc_E_F_TV4_BG5_BG6_Dashboard/BG5_Bao_Cao_Chan_Doan_Q1_Q8.docx" download>⬇ BG5 Chẩn đoán Q1–Q8 (.docx)</a>
+              <a class="btn-sm" href="./02_Ban_Giao_Theo_Hang_Muc_BG1_BG10/Hang_Muc_E_F_TV4_BG5_BG6_Dashboard/BG6_Huong_Dan_Su_Dung_Dashboard.docx" download>⬇ BG6 Hướng dẫn Dashboard (.docx)</a>
+              <a class="btn-sm" href="./02_Ban_Giao_Theo_Hang_Muc_BG1_BG10/Hang_Muc_G_H_TV5_BG7_BG8_BG9_BG10/BG9_Bao_Cao_Tong_Hop_Va_De_Xuat.docx" download>⬇ BG9 Báo cáo Chiến lược Minto (.docx)</a>
             </div>
-            <div class="table-wrap" id="s5-test-table"></div>
           </div>
-        </div>
-
-        <div class="accordion" data-acc="s5-bg10">
-          <button class="acc-head" onclick="toggleAcc(this)">
-            <span>📒 Ẩn/Hiện Nhật ký sử dụng AI chung &amp; Bảng phân công 5 thành viên (BG10)</span>
-            <span class="acc-arrow">▼</span>
-          </button>
-          <div class="acc-body md-content" id="s5-bg10-content"></div>
         </div>
       </div>
 
-      <!-- Export Package Footer -->
-      <div class="card" style="background:linear-gradient(135deg,#F7EEFD,#EDF9FE);border-color:var(--pal-lavender);">
-        <h3>📦 Xuất trọn bộ Hồ sơ Bàn giao (Export Package)</h3>
-        <div style="display:flex;flex-wrap:wrap;gap:10px;">
-          <a class="btn btn-primary" id="btn-exp-json" href="/api/workflow/export?fmt=json" target="_blank">⬇ Gói Kiểm toán Workflow (.JSON)</a>
-          <a class="btn btn-primary" id="btn-exp-md" href="/api/workflow/export?fmt=md" target="_blank">⬇ Biên bản Duyệt 4 Gate (.MD)</a>
-          <a class="btn btn-soft" href="/api/reports/BG9_Bao_Cao_Tong_Hop_Va_De_Xuat.docx?download=true">⬇ Báo cáo Chiến lược BG9 (.DOCX)</a>
-          <a class="btn btn-soft" href="/api/reports/BG5_Bao_Cao_Chan_Doan_Q1_Q8.docx?download=true">⬇ Báo cáo Chẩn đoán BG5 (.DOCX)</a>
-          <a class="btn btn-soft" href="/dashboard_embed" download="vinamilk_gt_dashboard.html">⬇ Dashboard 3 Trang Offline (.HTML)</a>
-          <button class="btn" onclick="resetWorkflow()">↺ Đặt lại phê duyệt HITL</button>
+      <div class="card">
+        <h3>Bảng Ánh xạ 10 Sản phẩm Bàn giao (Bảng 15 Đề bài)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Mã</th><th>Hạng mục</th><th>Thành viên</th><th>Nội dung chính</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+            <tbody id="bg-table-body"></tbody>
+          </table>
         </div>
-        <div style="margin-top:12px;">
-          <button class="btn" onclick="goStep(4, false)">← Quay lại Bước 4</button>
+      </div>
+    </section>
+
+    <!-- TAB 2 -->
+    <section class="pane" id="tab-dashboard">
+      <div class="card" style="padding:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+          <h3 style="margin:0;">Dashboard 3 Trang Tự Chứa Offline (BG6 — Khớp 10/10 KPI với BG5)</h3>
+          <a class="btn-sm" href="./02_Ban_Giao_Theo_Hang_Muc_BG1_BG10/Hang_Muc_E_F_TV4_BG5_BG6_Dashboard/dashboard/vinamilk_gt_dashboard.html" download>⬇ Tải tệp HTML Offline (4,87 MB)</a>
         </div>
+        <iframe class="dash" src="./02_Ban_Giao_Theo_Hang_Muc_BG1_BG10/Hang_Muc_E_F_TV4_BG5_BG6_Dashboard/dashboard/vinamilk_gt_dashboard.html" title="Vinamilk GT Dashboard BG6"></iframe>
+      </div>
+    </section>
+
+    <!-- TAB 3 -->
+    <section class="pane" id="tab-reports">
+      <div class="report-layout">
+        <div class="card" style="padding:14px;">
+          <h3 style="margin-bottom:10px;">Chọn Báo cáo (BG1–BG10)</h3>
+          <div class="report-list" id="report-list"></div>
+        </div>
+        <div class="card">
+          <div id="report-viewer" class="md-view"><em>Chọn một báo cáo bên trái để xem nội dung đầy đủ (hỗ trợ sơ đồ Mermaid).</em></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4 -->
+    <section class="pane" id="tab-charts">
+      <div class="card">
+        <h2>Bằng chứng Kiểm định Nhân quả &amp; Đường cong Viếng thăm (TV3 — BG4)</h2>
+        <div class="grid-2">
+          <div class="card chart-card" style="margin:0;"><h3>Love Plot — Cân bằng SMD (&lt; 0,1)</h3><img src="./02_Ban_Giao_Theo_Hang_Muc_BG1_BG10/Hang_Muc_D_TV3_BG4_Nhan_Qua/charts_bg4/love_plot_tp02.png" alt="Love Plot" /></div>
+          <div class="card chart-card" style="margin:0;"><h3>Chồng lấn Propensity Score (TP02)</h3><img src="./02_Ban_Giao_Theo_Hang_Muc_BG1_BG10/Hang_Muc_D_TV3_BG4_Nhan_Qua/charts_bg4/ps_overlap_tp02.png" alt="PS Overlap" /></div>
+          <div class="card chart-card" style="margin:0;"><h3>Event Study — Chương trình Trưng bày TP02</h3><img src="./02_Ban_Giao_Theo_Hang_Muc_BG1_BG10/Hang_Muc_D_TV3_BG4_Nhan_Qua/charts_bg4/event_study_tp02.png" alt="Event Study TP02" /></div>
+          <div class="card chart-card" style="margin:0;"><h3>Event Study — Tích lũy TP01 (Forward Buying Q1/2025)</h3><img src="./02_Ban_Giao_Theo_Hang_Muc_BG1_BG10/Hang_Muc_D_TV3_BG4_Nhan_Qua/charts_bg4/event_study_tp01.png" alt="Event Study TP01" /></div>
+          <div class="card chart-card" style="margin:0;"><h3>Đường cong Doanh số theo Khoảng cách Viếng thăm (D5)</h3><img src="./02_Ban_Giao_Theo_Hang_Muc_BG1_BG10/Hang_Muc_D_TV3_BG4_Nhan_Qua/charts_bg4/d5_visit_curve.png" alt="Visit Curve" /></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Bộ 6 Biểu đồ Chẩn đoán Tĩnh 300 DPI (TV4 — BG5 &amp; BG6)</h2>
+        <div class="grid-2">
+          <div class="card chart-card" style="margin:0;"><h3>Fig 1 — Xu hướng Doanh số &amp; Mùa vụ</h3><img src="./02_Ban_Giao_Theo_Hang_Muc_BG1_BG10/Hang_Muc_E_F_TV4_BG5_BG6_Dashboard/charts_static_300dpi/fig1_seasonal_revenue_trend.png" alt="Fig 1" /></div>
+          <div class="card chart-card" style="margin:0;"><h3>Fig 2 — Tỷ lệ Đạt Viếng thăm 12 NPP</h3><img src="./02_Ban_Giao_Theo_Hang_Muc_BG1_BG10/Hang_Muc_E_F_TV4_BG5_BG6_Dashboard/charts_static_300dpi/fig2_npp_visit_attainment.png" alt="Fig 2" /></div>
+          <div class="card chart-card" style="margin:0;"><h3>Fig 3 — Tải tuyến vs. Tỷ lệ Đạt thăm (86 NV)</h3><img src="./02_Ban_Giao_Theo_Hang_Muc_BG1_BG10/Hang_Muc_E_F_TV4_BG5_BG6_Dashboard/charts_static_300dpi/fig3_rep_routeload_scatter.png" alt="Fig 3" /></div>
+          <div class="card chart-card" style="margin:0;"><h3>Fig 4 — TP02 Nhân quả DiD vs. Ngây thơ</h3><img src="./02_Ban_Giao_Theo_Hang_Muc_BG1_BG10/Hang_Muc_E_F_TV4_BG5_BG6_Dashboard/charts_static_300dpi/fig4_tp02_causal_vs_naive.png" alt="Fig 4" /></div>
+          <div class="card chart-card" style="margin:0;"><h3>Fig 5 — Waterfall Doanh thu Gộp → Trả hàng → Thuần</h3><img src="./02_Ban_Giao_Theo_Hang_Muc_BG1_BG10/Hang_Muc_E_F_TV4_BG5_BG6_Dashboard/charts_static_300dpi/fig5_financial_waterfall.png" alt="Fig 5" /></div>
+          <div class="card chart-card" style="margin:0;"><h3>Fig 6 — Heatmap Hết hàng 12 NPP × Ngành hàng</h3><img src="./02_Ban_Giao_Theo_Hang_Muc_BG1_BG10/Hang_Muc_E_F_TV4_BG5_BG6_Dashboard/charts_static_300dpi/fig6_npp_stockout_heatmap.png" alt="Fig 6" /></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5 -->
+    <section class="pane" id="tab-audit">
+      <div class="card">
+        <h3>Đối soát Tự động 10/10 KPI (Dashboard BG6 vs. BG5 Độc lập — Sai lệch = 0)</h3>
+        <div class="table-wrap" id="recon-table">Đang tải reconciliation.csv...</div>
+      </div>
+      <div class="card">
+        <h3>Kết quả Kiểm thử 30 Câu hỏi AI Agent (BG7 — 30/30 PASS, 5/5 Chặn bẫy, 0% Hallucination)</h3>
+        <div class="table-wrap" id="agent-table">Đang tải agent_30_test_results.csv...</div>
+      </div>
+      <div class="card" style="background:#FAF7FE;">
+        <h3>Chạy Bản Full Interactive Workflow 5 Bước + AI Agent sống trên Localhost</h3>
+        <p style="font-size:13.2px;margin:0;">GitHub Pages chỉ phục vụ tệp tĩnh (HTML/CSS/JS/CSV/MD/PNG). Để chạy chức năng tải tệp CSV/XLSX mới, gộp bảng DuckDB và chat trực tiếp với Gemini AI Agent, chạy lệnh: <code>uvicorn run_server:app --host 127.0.0.1 --port 8000</code>.</p>
       </div>
     </section>
   </main>
-
-  <!-- Nút nổi & Ngăn kéo trượt Độ tin cậy & Nhật ký -->
-  <button class="drawer-fab" onclick="toggleTrustDrawer(true)">🛡️ Độ tin cậy &amp; Nhật ký</button>
-  <div class="drawer-backdrop" id="drawer-backdrop" onclick="toggleTrustDrawer(false)"></div>
-  <aside class="drawer" id="trust-drawer">
-    <div class="drawer-head">
-      <strong style="color:var(--pal-purple-dark);font-size:15px;">🛡️ Độ tin cậy Dữ liệu &amp; Nhật ký HITL</strong>
-      <button class="btn" onclick="toggleTrustDrawer(false)">✕ Đóng</button>
-    </div>
-    <div class="drawer-body" id="trust-drawer-body">Đang tải...</div>
-  </aside>
 </div>
 
-<div id="toast"></div>
-<script src="/static/app.js"></script>
+<script>
+mermaid.initialize({ startOnLoad: false, theme: 'default' });
+
+const REPORTS = [
+  { id: 'BG1', cat: 'A', owner: 'TV1 (Trang)', title: 'Kế hoạch phân tích Q1–Q8 & định nghĩa chỉ số', path: './02_Ban_Giao_Theo_Hang_Muc_BG1_BG10/Hang_Muc_A_B_TV1_BG1_BG2/BG1_Ke_Hoach_Phan_Tich.md' },
+  { id: 'BG2', cat: 'B', owner: 'TV1 (Trang)', title: 'Khám phá 9 tệp CSV, ERD & Từ điển dữ liệu', path: './02_Ban_Giao_Theo_Hang_Muc_BG1_BG10/Hang_Muc_A_B_TV1_BG1_BG2/BG2_Kham_Pha_Va_ERD.md' },
+  { id: 'BG3', cat: 'C', owner: 'TV2 (Hà)', title: 'Chất lượng dữ liệu 5 chiều DQ & Gộp mã trùng', path: './02_Ban_Giao_Theo_Hang_Muc_BG1_BG10/Hang_Muc_C_TV2_BG3_Lam_Sach/BG3_Bao_Cao_Chat_Luong_Du_Lieu.md' },
+  { id: 'BG4', cat: 'D', owner: 'TV3 (Bắc)', title: 'Đánh giá nhân quả PSM+DiD+Placebo & Phân nhóm', path: './02_Ban_Giao_Theo_Hang_Muc_BG1_BG10/Hang_Muc_D_TV3_BG4_Nhan_Qua/BG4_Danh_Gia_Chuong_Trinh_Va_Phan_Nhom.md' },
+  { id: 'BG5', cat: 'E', owner: 'TV4 (Vân Anh)', title: 'Báo cáo chẩn đoán Q1–Q8 & 7 nhận định Mục 3', path: './02_Ban_Giao_Theo_Hang_Muc_BG1_BG10/Hang_Muc_E_F_TV4_BG5_BG6_Dashboard/BG5_Bao_Cao_Chan_Doan_Q1_Q8.md' },
+  { id: 'BG6', cat: 'F', owner: 'TV4 (Vân Anh)', title: 'Hướng dẫn sử dụng Dashboard 3 trang & Đối soát', path: './02_Ban_Giao_Theo_Hang_Muc_BG1_BG10/Hang_Muc_E_F_TV4_BG5_BG6_Dashboard/BG6_Huong_Dan_Su_Dung_Dashboard.md' },
+  { id: 'BG7', cat: 'G', owner: 'TV5 (Linh)', title: 'Thiết kế AI Agent 3 lớp & Kiểm thử 30 câu (2 vòng)', path: './02_Ban_Giao_Theo_Hang_Muc_BG1_BG10/Hang_Muc_G_H_TV5_BG7_BG8_BG9_BG10/BG7_Thiet_Ke_Va_Kiem_Thu_Agent.md' },
+  { id: 'BG8', cat: 'H', owner: 'TV5 (Linh)', title: 'Bộ 4 sơ đồ luồng xử lý & 2 kịch bản mô phỏng', path: './02_Ban_Giao_Theo_Hang_Muc_BG1_BG10/Hang_Muc_G_H_TV5_BG7_BG8_BG9_BG10/BG8_Bo_4_So_Do_Luong_Xu_Ly.md' },
+  { id: 'BG9', cat: 'H', owner: 'TV5 (Linh)', title: 'Báo cáo tổng hợp Minto, 5 đề xuất & 12 Slide', path: './02_Ban_Giao_Theo_Hang_Muc_BG1_BG10/Hang_Muc_G_H_TV5_BG7_BG8_BG9_BG10/BG9_Bao_Cao_Tong_Hop_Va_De_Xuat.md' },
+  { id: 'BG10', cat: 'All', owner: 'TV5 (Linh)', title: 'Nhật ký sử dụng AI chung & Phân công 5 thành viên', path: './02_Ban_Giao_Theo_Hang_Muc_BG1_BG10/Hang_Muc_G_H_TV5_BG7_BG8_BG9_BG10/BG10_Nhat_Ky_AI_Va_Phan_Cong.md' },
+];
+
+function openPortal(tabId) {
+  document.getElementById('cover-screen').style.display = 'none';
+  document.getElementById('portal-app').style.display = 'block';
+  switchTab(tabId);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function backCover() {
+  document.getElementById('portal-app').style.display = 'none';
+  document.getElementById('cover-screen').style.display = 'flex';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function switchTab(tabId) {
+  document.querySelectorAll('.pane').forEach(p => p.classList.toggle('active', p.id === tabId));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.id === 'btn-' + tabId));
+  if (tabId === 'tab-reports' && !window._repLoaded) loadReport(0);
+  if (tabId === 'tab-audit' && !window._auditLoaded) loadAuditCsvs();
+}
+
+function parseCsvSimple(text) {
+  const rows = [];
+  let row = [], val = '', inQ = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i], next = text[i + 1];
+    if (inQ) {
+      if (ch === '"' && next === '"') { val += '"'; i++; }
+      else if (ch === '"') inQ = false;
+      else val += ch;
+    } else {
+      if (ch === '"') inQ = true;
+      else if (ch === ',') { row.push(val); val = ''; }
+      else if (ch === '\n') { row.push(val.replace(/\r$/, '')); rows.push(row); row = []; val = ''; }
+      else val += ch;
+    }
+  }
+  if (val.length || row.length) { row.push(val.replace(/\r$/, '')); rows.push(row); }
+  return rows.filter(r => r.some(c => c.trim() !== ''));
+}
+
+async function loadReport(idx) {
+  window._repLoaded = true;
+  const r = REPORTS[idx];
+  document.querySelectorAll('.rep-item').forEach((el, i) => el.classList.toggle('active', i === idx));
+  const viewer = document.getElementById('report-viewer');
+  viewer.innerHTML = '<em>Đang tải ' + r.id + '...</em>';
+  try {
+    const res = await fetch(r.path);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const md = await res.text();
+    viewer.innerHTML = marked.parse(md);
+    viewer.querySelectorAll('pre code.language-mermaid').forEach(code => {
+      const div = document.createElement('div');
+      div.className = 'mermaid';
+      div.textContent = code.textContent;
+      code.parentElement.replaceWith(div);
+    });
+    await mermaid.run({ querySelector: '#report-viewer .mermaid' });
+  } catch (e) {
+    viewer.innerHTML = `<p style="color:#991B1B;">Không tải được tệp <code>${r.path}</code> (Lưu ý: trình duyệt chặn fetch <code>file://</code> cục bộ; hãy mở qua GitHub Pages hoặc <code>http://localhost:8000</code>).</p>`;
+  }
+}
+
+async function loadAuditCsvs() {
+  window._auditLoaded = true;
+  await renderCsvTable('./02_Ban_Giao_Theo_Hang_Muc_BG1_BG10/Hang_Muc_E_F_TV4_BG5_BG6_Dashboard/dashboard/reconciliation.csv', 'recon-table', 12);
+  await renderCsvTable('./02_Ban_Giao_Theo_Hang_Muc_BG1_BG10/Hang_Muc_G_H_TV5_BG7_BG8_BG9_BG10/agent_30_test_results.csv', 'agent-table', 35, [0, 1, 2, 5, 6, 7]);
+}
+
+async function renderCsvTable(url, elId, maxRows, colIndices = null) {
+  const el = document.getElementById(elId);
+  try {
+    const res = await fetch(url);
+    const rows = parseCsvSimple(await res.text());
+    const hdr = rows[0] || [];
+    const idxs = colIndices || hdr.map((_, i) => i);
+    const body = rows.slice(1, maxRows + 1);
+    el.innerHTML = `<table><thead><tr>${idxs.map(i => `<th>${hdr[i] || ''}</th>`).join('')}</tr></thead><tbody>`
+      + body.map(r => `<tr>${idxs.map(i => `<td>${(r[i] || '').replace(/</g, '&lt;')}</td>`).join('')}</tr>`).join('')
+      + '</tbody></table>';
+  } catch (e) {
+    el.innerHTML = `<p style="color:#991B1B;">Cần mở qua HTTP (GitHub Pages hoặc Localhost) để đọc <code>${url}</code>.</p>`;
+  }
+}
+
+// Init tables & sidebar
+document.getElementById('bg-table-body').innerHTML = REPORTS.map((r, i) => `
+  <tr>
+    <td><strong>${r.id}</strong></td>
+    <td><span class="badge b-info">${r.cat}</span></td>
+    <td>${r.owner}</td>
+    <td>${r.title}</td>
+    <td><span class="badge b-pass">HOÀN TẤT</span></td>
+    <td><button class="btn-sm" onclick="openPortal('tab-reports');loadReport(${i})">Đọc ngay →</button></td>
+  </tr>
+`).join('');
+
+document.getElementById('report-list').innerHTML = REPORTS.map((r, i) => `
+  <button class="rep-item" onclick="loadReport(${i})"><strong>${r.id}</strong> — ${r.title}</button>
+`).join('');
+</script>
 </body>
 </html>
